@@ -1,18 +1,26 @@
 import { describe, expect, test } from '@jest/globals';
-import { add } from './2.2.logic';
+import { Program } from './2.2.logic';
 
 describe('Day 2 - Part 2', () => {
-    describe(`When the add function is called...`, () => {
-        test(`with 1 and 2, it should return 3`, () => {
-            expect(add(1, 2)).toBe(3);
+    describe(`When the getTotalDistanceForProgram function is called...`, () => {
+        test(`with rybryb, it should return 32`, () => {
+            const program = new Program('rybryb'.split(''));
+            expect(program.getTotalDistanceForProgram()).toBe(32);
         });
 
-        test(`with 2 and 3, it should return 5`, () => {
-            expect(add(2, 3)).toBe(5);
+        test(`with vrvbvg, it should return 33`, () => {
+            const program = new Program('vrvbvg'.split(''));
+            expect(program.getTotalDistanceForProgram()).toBe(33);
         });
 
-        test(`with 3 and 4, it should return 7`, () => {
-            expect(add(3, 4)).toBe(7);
+        test(`with groovyyoyo, it should return 55`, () => {
+            const program = new Program('groovyyoyo'.split(''));
+            expect(program.getTotalDistanceForProgram()).toBe(55);
+        });
+
+        test(`with roygbvroygbvroygbv, it should return 103`, () => {
+            const program = new Program('roygbvroygbvroygbv'.split(''));
+            expect(program.getTotalDistanceForProgram()).toBe(103);
         });
     });
 });
