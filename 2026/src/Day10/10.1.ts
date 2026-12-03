@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as readline from 'readline';
 import { add } from './10.1.logic';
 
 const args = process.argv;
@@ -15,11 +17,11 @@ const parseLine = (line: string) => {
    message = line;
 };
 
-var lineReader = require('readline').createInterface({
-    input: require('fs').createReadStream(test ? './test.txt' : './input.txt')
+const lineReader = readline.createInterface({
+    input: fs.createReadStream(test ? './test.txt' : './input.txt')
 });
 
-lineReader.on('line', (line) => {
+lineReader.on('line', (line: string) => {
     parseLine(line);
 }).on('close', () => {
     execute();

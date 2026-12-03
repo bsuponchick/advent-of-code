@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as readline from 'readline';
 import { getProduct } from './1.1.logic';
 import { getThreeLeastCommonValues } from './1.2.logic';
 
@@ -18,11 +20,11 @@ const parseLine = (line: string) => {
    values.push(Number.parseInt(line));
 };
 
-var lineReader = require('readline').createInterface({
-    input: require('fs').createReadStream(test ? './test.txt' : './input.txt')
+const lineReader = readline.createInterface({
+    input: fs.createReadStream(test ? './test.txt' : './input.txt')
 });
 
-lineReader.on('line', (line) => {
+lineReader.on('line', (line: string) => {
     parseLine(line);
 }).on('close', () => {
     execute();
