@@ -1,20 +1,21 @@
 import * as fs from 'fs';
 import * as readline from 'readline';
-import { add } from './3.1.logic';
+import { countPossibleSquares } from './3.1.logic';
 
 const args = process.argv;
 const debug = args.includes('--debug');
 const test = args.includes('--test');
 
-let message: string = '';
+let grid: string[][] = [];
 
 const execute = () => {
-    console.log(`The message is ${message}`);
-    console.log(`Get ready for AoC 2026!`);
+    const countOfSquares = countPossibleSquares(grid);
+
+    console.log(`There are ${countOfSquares} squares in the grid.`);
 }
 
 const parseLine = (line: string) => {
-   message = line;
+   grid.push(line.split(''));
 };
 
 const lineReader = readline.createInterface({
