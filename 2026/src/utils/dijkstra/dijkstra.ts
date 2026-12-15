@@ -1,9 +1,13 @@
+interface NodeConstructor {
+    id: string;
+}
+
 export class Node {
     id: string;
     edges: Edge[];
     visited: boolean;
 
-    constructor({id}) {
+    constructor({ id }: NodeConstructor) {
         this.id = id;
         this.edges = [];
         this.visited = false;
@@ -71,7 +75,9 @@ export class Graph {
     addEdge(edge: Edge) {
         this.edges.push(edge);
         edge.start.addEdge(edge);
-        edge.end.addEdge(edge);
+        if (edge.end !== edge.start) {
+            edge.end.addEdge(edge);
+        }
     }
 
     removeEdge(edge: Edge) {
@@ -85,8 +91,8 @@ export class Graph {
     }
 
     findShortestPath(start: Node, end: Node): {distance: number, path: Node[]} {
-        const distance = {};
-        const previous = {};
+        const distance: Record<string, number> = {};
+        const previous: Record<string, Node | null> = {};
         const unvisited: Node[] = [];
     
         this.nodes.forEach((node) => {
@@ -107,6 +113,11 @@ export class Graph {
             }, unvisited[0]);
     
             unvisited.splice(unvisited.indexOf(current), 1);
+
+            // Remaining nodes are unreachable, or we've already settled the target.
+            if (distance[current.id] === Infinity || current === end) {
+                break;
+            }
     
             current.edges.forEach((edge) => {
                 const neighbor = edge.start === current ? edge.end : edge.start;
@@ -119,19 +130,17 @@ export class Graph {
             });
         }
     
+        if (distance[end.id] === Infinity) {
+            return { distance: Infinity, path: [] };
+        }
+
         const path: Node[] = [];
-        let current: Node = end;
-    
-        //console.log(`Start: ${start.id}`);
-        //console.log(`End: ${end.id}`);
-        
-        while (current !== start) {
-            // console.log(`Trying to push ${current.id}`);
+        let current: Node | null = end;
+
+        while (current !== null) {
             path.push(current);
             current = previous[current.id];
         }
-    
-        path.push(start);
 
         path.forEach((node) => {
             node.visit();
@@ -141,5 +150,5 @@ export class Graph {
             distance: distance[end.id],
             path: path.reverse()
         };
-    };
+    }
 }

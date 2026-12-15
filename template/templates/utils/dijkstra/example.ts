@@ -3,13 +3,13 @@ import { Graph, Node, Edge } from './dijkstra';
 
 const execute = () => {
     const graph = new Graph();
-    const zero = new Node({id: 0});
-    const one = new Node({id: 1});
-    const two = new Node({id: 2});
-    const three = new Node({id: 3});
-    const four = new Node({id: 4});
-    const five = new Node({id: 5});
-    const six = new Node({id: 6});
+    const zero = new Node({id: '0'});
+    const one = new Node({id: '1'});
+    const two = new Node({id: '2'});
+    const three = new Node({id: '3'});
+    const four = new Node({id: '4'});
+    const five = new Node({id: '5'});
+    const six = new Node({id: '6'});
 
     graph.addNode(zero);
     graph.addNode(one);
