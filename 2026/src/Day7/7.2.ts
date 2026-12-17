@@ -1,20 +1,24 @@
 import * as fs from 'fs';
 import * as readline from 'readline';
-import { add } from './7.2.logic';
+import { getCoordinate } from './7.1.logic';
 
 const args = process.argv;
 const debug = args.includes('--debug');
 const test = args.includes('--test');
 
-let message: string = '';
+const instructions: Map<string, string> = new Map<string, string>();
 
 const execute = () => {
-    console.log(`The message is ${message}`);
-    console.log(`Get ready for AoC 2026!`);
+    console.log(`There are ${instructions.size} instructions`);
+    console.log(`X's instruction is ${instructions.get('X')}`);
+    const coordinateOfX = getCoordinate('X', instructions);
+
+    console.log(`The coordinate of X is ${JSON.stringify(coordinateOfX)}`);
 }
 
 const parseLine = (line: string) => {
-   message = line;
+   const parts = line.split(' is ');
+   instructions.set(parts[0], parts[1]);
 };
 
 const lineReader = readline.createInterface({

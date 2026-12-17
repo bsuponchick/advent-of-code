@@ -18,7 +18,8 @@ export const getCoordinate = (id: string, instructions: Map<string, string>): Co
     const instruction = instructions.get(id);
 
     if (instruction === undefined) {
-        throw new Error(`Invalid instruction ${instruction}`);
+        console.log(`Invalid instruction for id ${id}`);
+        throw new Error(`Invalid instruction`);
     }
 
     if (instruction.indexOf('at') > -1) {
