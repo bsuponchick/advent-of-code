@@ -18,7 +18,9 @@ export const determinePassword = (params: IPasswordParams): string => {
 
     while (currentSeed.length < minimumSeedSize) {
         currentSeed = extend(currentSeed, currentStep);
-        currentStep += 1;    
+        currentStep += 1;
+
+        console.log(`Seed length: ${currentSeed.length}`);
     }
 
     const actualPassword = currentSeed.substring((passwordStart - 1), (passwordStart - 1 + passwordLength));
